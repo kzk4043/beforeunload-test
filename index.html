@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script>
+      // https://qiita.com/shigakin/items/6da92995b8539879bfb7
+      (() => {
+          'use strict';
+          let isSubmit = false;
+          addEventListener('beforeunload', e => {
+              if (!isSubmit) {
+                  e.preventDefault();
+                  e.returnValue = 'Are you sure you want to exit?'; // 今は使えないハズ
+              }
+          });
+          document.addEventListener('DOMContentLoaded', () => {
+              document.getElementsByTagName('button')[0].addEventListener('click', () => { isSubmit = true; });
+          });
+      })();
+    </script>
+  </head>
+  <body>
+    <form style="background:#ccc;padding:50px">
+        Name:<input><button>Send</button>
+    </form>
+    <a href="https://example.com/">Go to example.com</a>
+  </body>
+</html>
