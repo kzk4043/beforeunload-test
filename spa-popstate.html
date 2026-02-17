@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SPA popstate event test</title>
+</head>
+<body>
+  <h1>SPA popstate Event Test</h1>
+  <p>Current path: <span id="path"></span></p>
+
+  <button id="page1">Go to /page1</button>
+  <button id="page2">Go to /page2</button>
+  <button id="home">Go to /</button>
+
+  <script>
+    const pathDisplay = document.getElementById('path');
+    let currentPath = window.location.pathname;
+
+    function updatePath() {
+      pathDisplay.textContent = window.location.pathname;
+      currentPath = window.location.pathname;
+    }
+
+    updatePath();
+
+    document.getElementById('page1').addEventListener('click', () => {
+      history.pushState({}, '', '/page1');
+      updatePath();
+    });
+
+    document.getElementById('page2').addEventListener('click', () => {
+      history.pushState({}, '', '/page2');
+      updatePath();
+    });
+
+    document.getElementById('home').addEventListener('click', () => {
+      history.pushState({}, '', '/');
+      updatePath();
+    });
+
+    window.addEventListener('popstate', (e) => {
+        console.log('popstate event triggered');
+        if (!confirm('Are you sure you want to leave this page?')) {
+            console.log('confirm canceled, reverting to current path');
+            history.pushState({}, '', currentPath);
+        } else {
+            console.log('confirm accepted, updating path');
+            updatePath();
+        }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SPA beforeunload test</title>
+</head>
+<body>
+  <h1>SPA beforeunload Test</h1>
+  <p>Current path: <span id="path"></span></p>
+
+  <button id="page1">Go to /page1</button>
+  <button id="page2">Go to /page2</button>
+  <button id="home">Go to /</button>
+
+  <script>
+    const pathDisplay = document.getElementById('path');
+
+    function updatePath() {
+      pathDisplay.textContent = window.location.pathname;
+    }
+
+    updatePath();
+
+    document.getElementById('page1').addEventListener('click', () => {
+      history.pushState({}, '', '/page1');
+      updatePath();
+    });
+
+    document.getElementById('page2').addEventListener('click', () => {
+      history.pushState({}, '', '/page2');
+      updatePath();
+    });
+
+    document.getElementById('home').addEventListener('click', () => {
+      history.pushState({}, '', '/');
+      updatePath();
+    });
+
+    window.addEventListener('popstate', updatePath);
+
+    window.addEventListener('beforeunload', (e) => {
+      e.returnValue = 'Are you sure you want to leave?';
+    });
+  </script>
+</body>
+</html>
