@@ -6,6 +6,8 @@
 <body>
   <h1>SPA popstate Event Test</h1>
   <p>Current path: <span id="path"></span></p>
+  <p>History length: <span id="historyLength"></span></p>
+  <p>Visited: <span id="visited"></span></p>
 
   <button id="page1">Go to /page1</button>
   <button id="page2">Go to /page2</button>
@@ -13,29 +15,29 @@
 
   <script>
     const pathDisplay = document.getElementById('path');
+    const historyLengthDisplay = document.getElementById('historyLength');
+    const visitedDisplay = document.getElementById('visited');
+    const visited = [window.location.pathname];
     let currentPath = window.location.pathname;
 
-    function updatePath() {
+    function updateDisplay() {
       pathDisplay.textContent = window.location.pathname;
+      historyLengthDisplay.textContent = history.length;
+      visitedDisplay.textContent = visited.join(' -> ');
       currentPath = window.location.pathname;
     }
 
-    updatePath();
+    function navigate(path) {
+      history.pushState({}, '', path);
+      visited.push(path);
+      updateDisplay();
+    }
 
-    document.getElementById('page1').addEventListener('click', () => {
-      history.pushState({}, '', '/page1');
-      updatePath();
-    });
+    updateDisplay();
 
-    document.getElementById('page2').addEventListener('click', () => {
-      history.pushState({}, '', '/page2');
-      updatePath();
-    });
-
-    document.getElementById('home').addEventListener('click', () => {
-      history.pushState({}, '', '/');
-      updatePath();
-    });
+    document.getElementById('page1').addEventListener('click', () => navigate('/page1'));
+    document.getElementById('page2').addEventListener('click', () => navigate('/page2'));
+    document.getElementById('home').addEventListener('click', () => navigate('/'));
 
     window.addEventListener('popstate', (e) => {
         console.log('popstate event triggered');
@@ -44,7 +46,7 @@
             history.pushState({}, '', currentPath);
         } else {
             console.log('confirm accepted, updating path');
-            updatePath();
+            updateDisplay();
         }
     });
   </script>
